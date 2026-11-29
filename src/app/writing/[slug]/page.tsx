@@ -9,6 +9,7 @@ import { Box } from "@/components/Box/Box";
 import { CodeBlock } from "@/components/CodeBlock/CodeBlock";
 import { LinkWithIcon } from "@/components/LinkWithIcon/LinkWithIcon";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { PostReadButton } from "@/components/PostReadButton/PostReadButton";
 import { AUTHOR, absoluteUrl, jsonLdPerson, pageMetadata } from "@/lib/seo";
 import { isoDateFromString } from "@/utils/dates";
 
@@ -96,6 +97,7 @@ export default async function PostPage({
       <BackLink className="s-b-xs" />
       <PostContent title={title} date={formattedDate}>
         <Content components={overrideComponents} />
+        <PostReadButton slug={slug} className="s-b-md" />
         <Box tagType="article">
           <div className="heading3 s-b-xxs">Read next</div>
           <LinkWithIcon href={"/writing/" + nextPost?.slug}>
