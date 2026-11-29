@@ -10,7 +10,18 @@ export interface ContentMetadata {
   date: string;
   description: string;
   slug: string;
+  /** When true, only shown on non-production deployments (see `showPreviewContent`). */
+  preview?: boolean;
 }
+
+/**
+ * Preview content is visible everywhere except production, unless
+ * SHOW_PREVIEW_CONTENT=true (used by the staging Vercel project, which
+ * also builds from main and so reports VERCEL_ENV=production).
+ */
+export const showPreviewContent =
+  process.env.SHOW_PREVIEW_CONTENT === "true" ||
+  process.env.VERCEL_ENV !== "production";
 
 const POSTS_DIR = join(process.cwd(), "src/content/posts");
 const PAGES_DIR = join(process.cwd(), "src/content/pages");
@@ -27,7 +38,11 @@ function getContentSlugs(contentType: ContentType): string[] {
   const dir = CONTENT_MAP[contentType];
   return readdirSync(dir)
     .filter((f) => f.endsWith(".mdx"))
-    .map((f) => f.replace(/\.mdx$/, ""));
+    .map((f) => f.replace(/\.mdx$/, ""))
+    .filter(
+      (slug) =>
+        showPreviewContent || !getContentMetadata(contentType, slug).preview,
+    );
 }
 
 function getContentMetadata(
