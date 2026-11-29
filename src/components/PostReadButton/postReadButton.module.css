@@ -1,0 +1,57 @@
+.postReadButton {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1xs);
+  padding: var(--spacing-1xs) var(--spacing-xs);
+  border: var(--border-secondary);
+  border-radius: var(--border-radius-lg);
+  background-color: transparent;
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 0.1s ease,
+    border-color 0.1s ease,
+    color 0.1s ease,
+    transform 0.1s ease;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.active,
+.active:hover:not(:disabled) {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: var(--color-neutral);
+}
+
+.count {
+  min-width: 1ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  color: var(--secondary-text-color);
+}

@@ -2,7 +2,10 @@
 
 import { emailRegex, getResend, toAddress } from "@/lib/resend";
 import visitor from "@/lib/visitor";
+import posts from "@/lib/posts";
+import postReads from "@/lib/postReads";
 import { cookies } from "next/headers";
+import { v4 as uuidv4 } from "uuid";
 
 export async function incrementVisitorCount() {
   const cookieList = await cookies();
@@ -24,6 +27,35 @@ export async function incrementVisitorCount() {
 export async function getVisitorCount() {
   const count = await visitor.getVisitorCount();
   return count;
+}
+
+const READER_COOKIE = "reader_id";
+
+const isValidPostSlug = (slug: unknown): slug is string =>
+  typeof slug === "string" && posts.getPostSlugs().includes(slug);
+
+export async function getPostReadStatus(slug: string) {
+  if (!isValidPostSlug(slug)) return null;
+  const cookieList = await cookies();
+  return postReads.getStatus(slug, cookieList.get(READER_COOKIE)?.value);
+}
+
+export async function setPostRead(slug: string, read: boolean) {
+  if (!isValidPostSlug(slug) || typeof read !== "boolean") return null;
+  const cookieList = await cookies();
+  let readerId = cookieList.get(READER_COOKIE)?.value;
+  if (!readerId) {
+    readerId = uuidv4();
+    cookieList.set({
+      name: READER_COOKIE,
+      value: readerId,
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365 * 5, // 5 years
+    });
+  }
+  return postReads.setRead(slug, readerId, read);
 }
 
 export type Submission = {
