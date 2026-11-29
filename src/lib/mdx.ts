@@ -16,11 +16,11 @@ export interface ContentMetadata {
 
 /**
  * Preview content is visible everywhere except production, unless
- * SHOW_PREVIEW_CONTENT=true (used by the staging Vercel project, which
+ * PREVIEW=true (used by the staging Vercel project, which
  * also builds from main and so reports VERCEL_ENV=production).
  */
 export const showPreviewContent =
-  process.env.SHOW_PREVIEW_CONTENT === "true" ||
+  process.env.PREVIEW === "true" ||
   process.env.VERCEL_ENV !== "production";
 
 const POSTS_DIR = join(process.cwd(), "src/content/posts");
