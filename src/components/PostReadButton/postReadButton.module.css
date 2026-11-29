@@ -19,19 +19,15 @@
   line-height: 1.2;
   cursor: pointer;
   transition:
+    gap 0.1s ease,
+    box-shadow 0.1s ease,
     background-color 0.1s ease,
-    border-color 0.1s ease,
-    color 0.1s ease,
-    transform 0.1s ease;
+    color 0.1s ease;
 }
 
 .button:hover:not(:disabled) {
   border-color: var(--brand);
   color: var(--brand);
-}
-
-.button:active:not(:disabled) {
-  transform: scale(0.95);
 }
 
 .button:disabled {
