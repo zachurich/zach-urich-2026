@@ -5,6 +5,7 @@ import classNames from "classnames";
 import { ArrowUp } from "lucide-react";
 import { getPostReadStatus, setPostRead } from "@/app/actions";
 import type { PostReadStatus } from "@/lib/postReads";
+import { trackEvent } from "@/lib/analytics";
 import styles from "./postReadButton.module.css";
 
 type Props = {
@@ -33,6 +34,7 @@ export const PostReadButton = ({ slug, className }: Props) => {
     const read = !previous.hasRead;
     // Optimistic update, reverted if the server call fails
     setStatus({ hasRead: read, count: previous.count + (read ? 1 : -1) });
+    trackEvent(read ? "post-read" : "post-unread", { slug });
     startTransition(async () => {
       const result = await setPostRead(slug, read);
       setStatus(result ?? previous);
