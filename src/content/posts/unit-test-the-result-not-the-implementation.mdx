@@ -7,6 +7,7 @@ export const metadata = {
   description:
     'When writing unit tests, it is tempting to create a mini testing "framework" within your test files. Such a setup could include defining variables & functions for verifying that our many assertions match the expected behavior in a repeatable way.',
   slug: "unit-test-the-result-not-the-implementation",
+  tag: "dev",
 };
 
 When writing unit tests, it is tempting to create a mini testing "framework" within your test files. Such a setup could include defining variables & functions for verifying that our many assertions match the expected behavior in a repeatable way. The result of this approach to unit testing is that we often begin repeating parts of the very implementations that we are validating, when what we should be doing is simply looking at output. From a testing perspective - who cares what the function is actually "doing" to achieve its result?
