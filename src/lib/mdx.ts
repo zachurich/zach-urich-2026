@@ -1,4 +1,5 @@
 import { dateFromString } from "@/utils/dates";
+import type { PostTag } from "@/lib/tags";
 import { MDXContent } from "mdx/types";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -10,6 +11,7 @@ export interface ContentMetadata {
   date: string;
   description: string;
   slug: string;
+  tag?: PostTag;
   /** When true, only shown on non-production deployments (see `showPreviewContent`). */
   preview?: boolean;
 }
@@ -23,19 +25,16 @@ export const showPreviewContent =
   process.env.PREVIEW === "true" ||
   process.env.VERCEL_ENV !== "production";
 
-const POSTS_DIR = join(process.cwd(), "src/content/posts");
-const PAGES_DIR = join(process.cwd(), "src/content/pages");
-
-const CONTENT_MAP: Record<ContentType, string> = {
-  posts: POSTS_DIR,
-  pages: PAGES_DIR,
-};
+// Keep the "src/content" literal inline so the build can trace just this
+// folder instead of the whole project.
+const contentDir = (contentType: ContentType) =>
+  join(process.cwd(), "src/content", contentType);
 
 const sortByDateDesc = (a: ContentMetadata, b: ContentMetadata) =>
   new Date(b.date).getTime() - new Date(a.date).getTime();
 
 function getContentSlugs(contentType: ContentType): string[] {
-  const dir = CONTENT_MAP[contentType];
+  const dir = contentDir(contentType);
   return readdirSync(dir)
     .filter((f) => f.endsWith(".mdx"))
     .map((f) => f.replace(/\.mdx$/, ""))
@@ -49,7 +48,7 @@ function getContentMetadata(
   contentType: ContentType,
   slug: string,
 ): ContentMetadata {
-  const dir = CONTENT_MAP[contentType];
+  const dir = contentDir(contentType);
   const file = readFileSync(join(dir, `${slug}.mdx`), "utf-8");
   const match = file.match(/export const metadata = ({[\s\S]*?});/);
   if (!match) throw new Error(`No metadata found in ${slug}.mdx`);

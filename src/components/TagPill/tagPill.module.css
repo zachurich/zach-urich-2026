@@ -1,0 +1,37 @@
+.tagPill {
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  color: var(--secondary-text-color);
+  background-color: var(--background-variant);
+  /* Extra bottom padding offsets descenders so lowercase labels look centered */
+  padding: var(--spacing-1xs) var(--spacing-xs)
+    calc(var(--spacing-1xs) + var(--spacing-2xs));
+  display: inline-flex;
+  align-items: center;
+  /* Trim the font's extra ascender/descender space so the text sits centered */
+  text-box: trim-both cap alphabetic;
+  border: var(--border-secondary);
+  border-radius: var(--border-radius-md);
+}
+
+.clickable {
+  cursor: pointer;
+  transition:
+    background-color 0.1s ease,
+    border-color 0.1s ease,
+    color 0.1s ease;
+}
+
+.clickable:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.active,
+.active:hover {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: var(--color-neutral);
+}

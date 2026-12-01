@@ -10,6 +10,9 @@ import { CodeBlock } from "@/components/CodeBlock/CodeBlock";
 import { LinkWithIcon } from "@/components/LinkWithIcon/LinkWithIcon";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { PostReadButton } from "@/components/PostReadButton/PostReadButton";
+import { PostImage } from "@/components/PostImage/PostImage";
+import Link from "next/link";
+import { tagHref } from "@/lib/tags";
 import { AUTHOR, absoluteUrl, jsonLdPerson, pageMetadata } from "@/lib/seo";
 import { isoDateFromString } from "@/utils/dates";
 
@@ -58,6 +61,9 @@ const overrideComponents: MDXComponents = {
       </CodeBlock>
     </Box>
   ),
+  img: ({ src, alt, title }) => (
+    <PostImage src={src} alt={alt} title={title} />
+  ),
 };
 
 // const getPreviousPost = (slug: string) => {
@@ -74,7 +80,7 @@ export default async function PostPage({
 }) {
   const { slug } = await params;
   const Content = await posts.getPostBySlug(slug);
-  const { title, description, date } = posts.getPostMetadata(slug);
+  const { title, description, date, tag } = posts.getPostMetadata(slug);
   const nextPost = posts.getNextPost(slug);
   const formattedDate = new Date(date).toLocaleDateString("en-US", {
     year: "numeric",
@@ -97,7 +103,14 @@ export default async function PostPage({
       <BackLink className="s-b-xs" />
       <PostContent title={title} date={formattedDate}>
         <Content components={overrideComponents} />
-        <PostReadButton slug={slug} className="s-b-md" />
+        <PostReadButton slug={slug} className={tag ? "s-b-sm" : "s-b-md"} />
+        {tag && (
+          <p className="s-b-md">
+            <Link href={tagHref(tag)} className="bodysmall semibold">
+              #{tag}
+            </Link>
+          </p>
+        )}
         <Box tagType="article">
           <div className="heading3 s-b-xxs">Read next</div>
           <LinkWithIcon href={"/writing/" + nextPost?.slug}>

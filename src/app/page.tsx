@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { Page } from "@/components/Page/Page";
 import { FadeIn } from "@/components/FadeIn/FadeIn";
 import { List } from "@/components/List/List";
 import posts from "@/lib/posts";
+import { dateFromString, isoDateFromString } from "@/utils/dates";
 import { Section } from "@/components/Section/Section";
 import { LinkWithIcon } from "@/components/LinkWithIcon/LinkWithIcon";
 import github from "@/lib/github";
@@ -68,7 +70,14 @@ export default async function Home() {
         {recentPosts.map((post, index) => (
           <FadeIn key={post.slug} delay={0.55 + index * 0.15}>
             <Box tagType="article" className="s-b-sm">
-              <h3 className="s-b-xs">{post.title}</h3>
+              <h3 className="s-b-xxs">
+                <Link href={`/writing/${post.slug}`}>{post.title}</Link>
+              </h3>
+              <div className="bodysmall s-b-sm">
+                <time dateTime={isoDateFromString(post.date)}>
+                  {dateFromString(post.date)}
+                </time>
+              </div>
               <p className="body2 s-b-sm">{post.description}</p>
               <LinkWithIcon href={`/writing/${post.slug}`}>Read</LinkWithIcon>
             </Box>
