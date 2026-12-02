@@ -63,9 +63,9 @@ export const Footer = async ({ className }: Props) => {
                   </LinkWithIcon>
                   <LinkWithIcon
                     variant="inline"
-                    href="https://sites.zachurich.com"
+                    href="https://timemachine.zachurich.com"
                   >
-                    websites
+                    time machine
                   </LinkWithIcon>
                 </List>
               </div>
