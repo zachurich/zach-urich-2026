@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Outfit, Courier_Prime } from "next/font/google";
 import { ThemeProvider } from "@/contexts/Theme/ThemeProvider";
 import { MobileNavProvider } from "@/contexts/MobileNav/MobileNavProvider";
@@ -16,6 +17,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/seo";
+import { UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID } from "@/lib/analytics";
 
 const INIT_SCRIPT = `(() => {
   const root = document.documentElement;
@@ -100,6 +102,12 @@ export default async function RootLayout({
             <Footer />
           </MobileNavProvider>
         </ThemeProvider>
+        <Script
+          src={UMAMI_SCRIPT_URL}
+          data-website-id={UMAMI_WEBSITE_ID}
+          data-domains={new URL(SITE_URL).hostname}
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
